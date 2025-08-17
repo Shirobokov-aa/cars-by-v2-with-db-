@@ -1,0 +1,66 @@
+# Development environment
+node_modules
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+.npm
+.yarn
+.pnp
+.pnp.js
+
+# Next.js build output
+.next
+out
+
+# Testing
+coverage
+.nyc_output
+
+# Editor directories and files
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Debug files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.log
+logs
+*.tmp
+.tmp
+
+# Docker files (exclude Dockerfile itself to prevent recursion issues)
+docker-compose.yml
+docker-compose.*.yml
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+LICENSE
+docs
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Cache directories
+.eslintcache
+.cache
+
+# Package manager lock files (consider keeping one of these in for deterministic builds)
+# package-lock.json
+# yarn.lock
+
+# Misc
+.github

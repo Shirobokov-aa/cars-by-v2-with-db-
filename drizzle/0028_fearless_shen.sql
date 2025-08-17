@@ -1,0 +1,1 @@
+ALTER TABLE "hero_section" ALTER COLUMN "image_base64" SET DEFAULT '/img/image-banner-new.jpg';

@@ -1,0 +1,42 @@
+// import type { Region } from "@/types/region"
+
+// export const regions: Region[] = [
+//   // Районы Санкт-Петербурга
+//   { name: "Адмиралтейский район", slug: "admiralteyskiy", description: "Выкуп авто в Адмиралтейском районе" },
+//   { name: "Василеостровский район", slug: "vasileostrovskiy", description: "Выкуп авто в Василеостровском районе" },
+//   { name: "Выборгский район", slug: "vyborgskiy", description: "Выкуп авто в Выборгском районе" },
+//   { name: "Калининский район", slug: "kalininskiy", description: "Выкуп авто в Калининском районе" },
+//   { name: "Кировский район", slug: "kirovskiy", description: "Выкуп авто в Кировском районе" },
+//   { name: "Колпинский район", slug: "kolpinskiy", description: "Выкуп авто в Колпинском районе" },
+//   { name: "Красногвардейский район", slug: "krasnogvardeyskiy", description: "Выкуп авто в Красногвардейском районе" },
+//   { name: "Красносельский район", slug: "krasnoselskiy", description: "Выкуп авто в Красносельском районе" },
+//   { name: "Кронштадтский район", slug: "kronshtadtskiy", description: "Выкуп авто в Кронштадтском районе" },
+//   { name: "Курортный район", slug: "kurortnyy", description: "Выкуп авто в Курортном районе" },
+//   { name: "Московский район", slug: "moskovskiy", description: "Выкуп авто в Московском районе" },
+//   { name: "Невский район", slug: "nevskiy", description: "Выкуп авто в Невском районе" },
+//   { name: "Петроградский район", slug: "petrogradskiy", description: "Выкуп авто в Петроградском районе" },
+//   { name: "Петродворцовый район", slug: "petrodvorcovyy", description: "Выкуп авто в Петродворцовом районе" },
+//   { name: "Приморский район", slug: "primorskiy", description: "Выкуп авто в Приморском районе" },
+//   { name: "Пушкинский район", slug: "pushkinskiy", description: "Выкуп авто в Пушкинском районе" },
+//   { name: "Фрунзенский район", slug: "frunzenskiy", description: "Выкуп авто в Фрунзенском районе" },
+//   { name: "Центральный район", slug: "centralnyy", description: "Выкуп авто в Центральном районе" },
+
+//   // Районы Ленинградской области
+//   { name: "Бокситогорский район", slug: "boksitogorskiy", description: "Выкуп авто в Бокситогорском районе" },
+//   { name: "Волосовский район", slug: "volosovskiy", description: "Выкуп авто в Волосовском районе" },
+//   { name: "Волховский район", slug: "volkhovskiy", description: "Выкуп авто в Волховском районе" },
+//   { name: "Всеволожский район", slug: "vsevolozhskiy", description: "Выкуп авто во Всеволожском районе" },
+//   { name: "Выборгский район", slug: "vyborgskiy-oblast", description: "Выкуп авто в Выборгском районе Ленинградской области" },
+//   { name: "Гатчинский район", slug: "gatchinskiy", description: "Выкуп авто в Гатчинском районе" },
+//   { name: "Кингисеппский район", slug: "kingiseppskiy", description: "Выкуп авто в Кингисеппском районе" },
+//   { name: "Киришский район", slug: "kirishskiy", description: "Выкуп авто в Киришском районе" },
+//   { name: "Кировский район", slug: "kirovskiy-oblast", description: "Выкуп авто в Кировском районе Ленинградской области" },
+//   { name: "Лодейнопольский район", slug: "lodeynopolskiy", description: "Выкуп авто в Лодейнопольском районе" },
+//   { name: "Ломоносовский район", slug: "lomonosovskiy", description: "Выкуп авто в Ломоносовском районе" },
+//   { name: "Лужский район", slug: "luzhskiy", description: "Выкуп авто в Лужском районе" },
+//   { name: "Подпорожский район", slug: "podporozhskiy", description: "Выкуп авто в Подпорожском районе" },
+//   { name: "Приозерский район", slug: "priozerskiy", description: "Выкуп авто в Приозерском районе" },
+//   { name: "Сланцевский район", slug: "slancevskiy", description: "Выкуп авто в Сланцевском районе" },
+//   { name: "Тихвинский район", slug: "tikhvinskiy", description: "Выкуп авто в Тихвинском районе" },
+//   { name: "Тосненский район", slug: "tosnenskiy", description: "Выкуп авто в Тосненском районе" },
+// ]

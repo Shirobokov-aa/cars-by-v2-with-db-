@@ -1,0 +1,50 @@
+stages:
+  - copy
+  - build
+  - deploy
+  - clean
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_BUILDKIT: 1
+  CACHE_KEEP_SIZE: 5GB
+  CACHE_MAX_AGE: 1h
+
+copy:
+  stage: copy
+  only:
+    - main
+  script:
+    - echo "Copy new version..."
+    - find /srv/car-buyback/ -maxdepth 1 -not -name data -not -name car-buyback -exec rm -vR {} \;
+    - rsync -azvh --exclude '.git' --exclude '.gitattributes' --exclude '.gitlab-ci.yml' --exclude 'data' ./ /srv/car-buyback
+
+build:
+  stage: build
+  only:
+    - main
+  script:
+    - echo "Build docker images..."
+    - docker compose -f /srv/car-buyback/docker-compose.yml build
+
+deploy:
+  stage: deploy
+  only:
+    - main
+  script:
+    - echo "Deploying services..."
+    - docker compose -f /srv/car-buyback/docker-compose.yml down -v
+    - docker compose -f /srv/car-buyback/docker-compose.yml up -d
+
+clean:
+  stage: clean
+  only:
+    - main
+  script:
+    - echo "Aggressive cleaning... "
+    - docker container prune -f
+    - docker network prune -f
+    - docker image prune -af --filter "until=$CACHE_MAX_AGE"
+    - docker volume prune -f
+    - docker builder prune -af --keep-storage=$CACHE_KEEP_SIZE --filter "until=$CACHE_MAX_AGE"
+  allow_failure: true

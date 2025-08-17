@@ -1,0 +1,123 @@
+1. Создание схемы базы данных (src/db/schema.ts):
+
+export const heroSection = pgTable('hero_section', {
+    id: serial('id').primaryKey(),
+    title: text('title').notNull(),
+    description: text('description').notNull(),
+    buttonText: text('button_text').notNull(),
+    imageUrl: text('image_url').notNull(),
+    imageName: text('image_name'),
+    imageSize: text('image_size'),
+    createdAt: timestamp('created_at').defaultNow(),
+    updatedAt: timestamp('updated_at').defaultNow()
+});
+
+Создание серверного экшена (src/actions/inserts.ts):
+Функция для сохранения файлов
+Функция обновления данных в БД
+Обработка ошибок и валидация
+Создание компонента формы (src/app/(admin)/admin/hero/components/hero-form.tsx):
+Валидация через Zod
+Обработка загрузки файлов
+Предпросмотр изображений
+Обработка отправки формы
+
+
+. Методичка для работы с другими секциями:
+Создание схемы в БД:
+
+export const newSection = pgTable('section_name', {
+    id: serial('id').primaryKey(),
+    // Основные поля
+    title: text('title').notNull(),
+    // Поля для изображений
+    imageUrl: text('image_url').notNull(),
+    imageName: text('image_name'),
+    imageSize: text('image_size'),
+    // Временные метки
+    createdAt: timestamp('created_at').defaultNow(),
+    updatedAt: timestamp('updated_at').defaultNow()
+});
+
+Создание серверного экшена:
+
+export type SectionData = {
+    title: string;
+    // другие поля
+    image?: File;
+    imageUrl?: string;
+};
+
+export async function updateSection(data: SectionData) {
+    try {
+        let imageUrl = data.imageUrl;
+        let imageName = null;
+        let imageSize = null;
+
+        if (data.image) {
+            imageUrl = await saveFile(data.image);
+            imageName = data.image.name;
+            imageSize = data.image.size.toString();
+        }
+
+        await db.insert(newSection).values({
+            title: data.title,
+            imageUrl: imageUrl!,
+            imageName,
+            imageSize,
+        });
+
+        revalidatePath("/");
+        return { success: true };
+    } catch (error) {
+        console.error("Failed to update section:", error);
+        return { error: "Failed to update section" };
+    }
+}
+
+Создание компонента формы:
+
+const formSchema = z.object({
+    title: z.string().min(1, 'Поле обязательно'),
+    image: z.custom<File>()
+        .refine((file) => !file || file.size <= MAX_FILE_SIZE, `Максимальный размер файла 5MB.`)
+        .refine(
+            (file) => !file || ACCEPTED_IMAGE_TYPES.includes(file.type),
+            "Только .jpg, .jpeg, .png и .webp файлы разрешены."
+        )
+        .optional()
+});
+
+type FormValues = {
+    title: string;
+    image?: File;
+};
+
+
+
+
+
+промпт для работы:
+
+Я работаю над админ-панелью для сайта. Мне нужно создать/обновить секцию [НАЗВАНИЕ].
+
+Структура секции:
+1. Поля: [перечислить поля]
+2. Медиа: [указать, нужны ли изображения/видео]
+3. Валидация: [описать правила валидации]
+
+Текущий стек:
+- Next.js
+- DrizzleORM
+- React Hook Form
+- Zod
+- shadcn/ui компоненты
+
+Что конкретно нужно сделать:
+1. [конкретная задача, например "создать схему БД"]
+2. [следующая задача]
+
+Дополнительные требования:
+- [особые требования к реализации]
+- [ограничения]
+
